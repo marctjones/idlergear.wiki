@@ -14,6 +14,7 @@
 ### AI Assistant Integrations
 - [[AI Assistant Comparison]] - Feature comparison across all assistants
 - [[Claude Code Integration]] - Full integration guide
+- [[Slash Commands]] - `/ig-*` command reference for Claude Code
 - [[Gemini CLI Integration]] - Google Gemini CLI setup
 - [[Copilot CLI Integration]] - GitHub Copilot CLI setup
 - [[Codex CLI Integration]] - OpenAI Codex CLI setup
