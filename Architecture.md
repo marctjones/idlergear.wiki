@@ -2,6 +2,47 @@
 
 IdlerGear's architecture separates concerns into layers: CLI, Core, and Backends.
 
+## Design Philosophy
+
+### AI-Assistant Agnostic
+
+IdlerGear is designed to work identically across all AI coding assistants:
+
+| Assistant | Integration Method | Status |
+|-----------|-------------------|--------|
+| Claude Code | MCP + CLAUDE.md | ✅ Full |
+| Gemini CLI | MCP + GEMINI.md | ✅ Full |
+| Copilot CLI | MCP + agents | ✅ Full |
+| Codex CLI | MCP + AGENTS.md | ✅ Full |
+| Aider | CLI + config | ✅ CLI |
+| Goose | MCP + .goosehints | ✅ Full |
+
+**Key principles:**
+1. **MCP-first** - Universal tool protocol for AI assistants
+2. **CLI fallback** - Same commands work via shell
+3. **Knowledge focus** - Provide what assistants lack, not what they have
+
+### What IdlerGear Provides vs. Built-in Tools
+
+All AI assistants have similar capabilities (file ops, shell, web). IdlerGear focuses on gaps:
+
+| Category | Assistant Support | IdlerGear |
+|----------|------------------|-----------|
+| File operations | All have it | Out of scope |
+| Shell execution | All have it | Out of scope |
+| Web search/fetch | Most have it | Out of scope |
+| **Task tracking** | Limited/varies | ✅ `task` |
+| **Notes/capture** | None | ✅ `note` |
+| **Project vision** | None | ✅ `vision` |
+| **Plans/roadmaps** | None | ✅ `plan` |
+| **Explorations** | None | ✅ `explore` |
+| **References** | None | ✅ `reference` |
+| **Memory/prefs** | Varies | 🔜 `memory` |
+| **Session state** | Varies | 🔜 `session` |
+| **Usage tracking** | Some have it | 🔜 `usage` |
+
+See [[Built-in Tools Comparison]] for detailed analysis.
+
 ## Overview
 
 ```
@@ -217,9 +258,29 @@ async def task_create(description: str) -> dict:
 
 ## Future Architecture
 
-Planned additions:
+### Planned Knowledge Types
+
+Based on [[Built-in Tools Comparison]] analysis:
+
+| Type | Purpose | Fills Gap In |
+|------|---------|--------------|
+| **Memory** | User preferences across sessions | Gemini, Goose have it; others don't |
+| **Session** | Save/restore work context | Codex, Gemini have it; others don't |
+| **Usage** | Track tokens/costs | Claude Code, Aider have it; others don't |
+
+### Planned Infrastructure
 
 - **Daemon**: Single process for MCP server, file watching, event bus
 - **Event Bus**: Pub/sub for multi-agent coordination
 - **HTTP API**: REST/GraphQL for non-CLI access
 - **Additional Backends**: Jira, Linear, Notion, etc.
+
+### Cross-Assistant Features
+
+- **Slash Commands**: `/ig-*` commands for Claude Code
+- **Agent Profiles**: Custom agents for Copilot CLI
+- **Multi-assistant install**: `idlergear install --all`
+
+See issues:
+- #91: Slash commands design
+- #92: Cross-assistant unified tools
