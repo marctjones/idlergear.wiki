@@ -8,6 +8,7 @@
 - [[Knowledge Types]]
 - [[Commands Reference]]
 - [[MCP Server]]
+- [[Claude Code Integration]]
 - [[GitHub Integration]]
 - [[Architecture]]
 
