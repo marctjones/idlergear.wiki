@@ -66,11 +66,8 @@ All AI assistants have similar capabilities (file ops, shell, web). IdlerGear fo
 | **Notes/capture** | None | ✅ `note` |
 | **Project vision** | None | ✅ `vision` |
 | **Plans/roadmaps** | None | ✅ `plan` |
-| **Explorations** | None | ✅ `explore` |
 | **References** | None | ✅ `reference` |
-| **Memory/prefs** | Varies | 🔜 `memory` |
-| **Session state** | Varies | 🔜 `session` |
-| **Usage tracking** | Some have it | 🔜 `usage` |
+| **Process output** | Limited | ✅ `run` |
 
 See [[Built-in Tools Comparison]] for detailed analysis.
 
@@ -259,10 +256,10 @@ class GitHubBackend(Backend):
 Mapping:
 - Tasks → Issues with "task" label
 - Notes → Issues with "note" label
-- Explorations → Issues with "explore" label
 - Vision → VISION.md file
 - Plans → GitHub Projects v2
 - References → Wiki pages
+- Runs → Local only (no sync)
 
 ## MCP Server
 
@@ -289,15 +286,18 @@ async def task_create(description: str) -> dict:
 
 ## Future Architecture
 
-### Planned Knowledge Types
+### Deferred Features
 
-Based on [[Built-in Tools Comparison]] analysis:
+The following were considered but deferred to maintain focus on core project management:
 
-| Type | Purpose | Fills Gap In |
-|------|---------|--------------|
-| **Memory** | User preferences across sessions | Gemini, Goose have it; others don't |
-| **Session** | Save/restore work context | Codex, Gemini have it; others don't |
-| **Usage** | Track tokens/costs | Claude Code, Aider have it; others don't |
+| Feature | Reason for Deferral |
+|---------|---------------------|
+| Contexts (session state) | Solve adoption problem first |
+| Resources (file registry) | Out of scope - use git |
+| Codebase (git wrapper) | Out of scope - use git directly |
+| Memory (preferences) | Can use References with tags |
+| Sessions (save/restore) | Solve adoption problem first |
+| Usage (token tracking) | Tangential to project management |
 
 ### Planned Infrastructure
 

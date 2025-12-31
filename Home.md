@@ -34,9 +34,9 @@ AI coding assistants are stateless. Every session starts fresh. IdlerGear provid
 
 | Feature | Description |
 |---------|-------------|
-| **6 Knowledge Types** | Tasks, Notes, Explorations, Vision, Plans, References |
+| **6 Knowledge Types** | Tasks, Notes, Vision, Plans, References, Runs |
 | **2 Backends** | Local (JSON files) and GitHub (Issues/Projects/Wiki) |
-| **MCP Server** | 35 tools for Claude Code integration |
+| **MCP Server** | 30+ tools for AI assistant integration |
 | **CLI** | Full command-line interface |
 
 ### Why Not Just AGENTS.md?
