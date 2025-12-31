@@ -10,6 +10,7 @@
 - [[Commands Reference]]
 - [[MCP Server]]
 - [[Architecture]]
+- [[IdlerGear vs AGENTS.md]] - Why structured API beats file conventions
 
 ### AI Assistant Integrations
 - [[AI Assistant Comparison]] - Feature comparison across all assistants

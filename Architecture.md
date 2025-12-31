@@ -4,6 +4,37 @@ IdlerGear's architecture separates concerns into layers: CLI, Core, and Backends
 
 ## Design Philosophy
 
+### Structured API vs File Conventions
+
+IdlerGear takes a fundamentally different approach than AGENTS.md/instruction files:
+
+| Aspect | AGENTS.md | IdlerGear |
+|--------|-----------|-----------|
+| **Data access** | Read entire markdown file | Query specific information |
+| **Token cost** | ~2000 tokens per read | ~50 tokens per query |
+| **Data freshness** | Stale until manual edit | Always current |
+| **Write capability** | Manual file edits only | AI stores via API |
+| **Structure** | Natural language prose | Consistent schema |
+| **Interpretation** | AI parses English | No parsing needed |
+
+**Example efficiency gain:**
+```
+# AGENTS.md approach - every session:
+Load AGENTS.md (2000 tokens)
+Parse to find build info
+Maybe load additional files
+Total: 2000-5000 tokens
+
+# IdlerGear approach:
+idlergear config get build
+Returns: {"tool": "npm", "command": "npm run build"}
+Total: ~50 tokens
+```
+
+**40-100x more efficient per query.** Over a development session with 10-20 context refreshes, this compounds significantly.
+
+See [[IdlerGear vs AGENTS.md]] for full comparison.
+
 ### AI-Assistant Agnostic
 
 IdlerGear is designed to work identically across all AI coding assistants:
