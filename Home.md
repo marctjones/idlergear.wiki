@@ -4,13 +4,24 @@
 
 ## Quick Navigation
 
+### Core Documentation
 - [[Getting Started]]
 - [[Knowledge Types]]
 - [[Commands Reference]]
 - [[MCP Server]]
-- [[Claude Code Integration]]
-- [[GitHub Integration]]
 - [[Architecture]]
+
+### AI Assistant Integrations
+- [[AI Assistant Comparison]] - Feature comparison across all assistants
+- [[Claude Code Integration]] - Full integration guide
+- [[Gemini CLI Integration]] - Google Gemini CLI setup
+- [[Copilot CLI Integration]] - GitHub Copilot CLI setup
+- [[Codex CLI Integration]] - OpenAI Codex CLI setup
+- [[Aider Integration]] - Aider pair programming setup
+- [[Goose Integration]] - Block's Goose setup
+
+### Backend Integrations
+- [[GitHub Integration]]
 
 ## What is IdlerGear?
 
