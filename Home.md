@@ -13,6 +13,7 @@
 
 ### AI Assistant Integrations
 - [[AI Assistant Comparison]] - Feature comparison across all assistants
+- [[Built-in Tools Comparison]] - What tools each assistant provides
 - [[Claude Code Integration]] - Full integration guide
 - [[Slash Commands]] - `/ig-*` command reference for Claude Code
 - [[Gemini CLI Integration]] - Google Gemini CLI setup
