@@ -108,18 +108,44 @@ idlergear task reopen 1
 
 ### note create
 
-Capture a quick note.
+Capture a quick note. Supports tags for categorization.
 
 ```bash
 idlergear note create "API requires auth header"
+idlergear note create "Should we support Windows?" --tag explore
+idlergear note create "What if we cached the AST?" --tag idea
+idlergear note create "Parser fails on empty input" --tag bug
 ```
+
+**Common tags:**
+- `explore` - Open research questions
+- `idea` - Ideas for future consideration
+- `bug` - Bugs discovered during work
 
 ### note list
 
-List all notes.
+List all notes, optionally filtered by tag.
 
 ```bash
-idlergear note list
+idlergear note list              # All notes
+idlergear note list --tag explore  # Research questions
+idlergear note list --tag idea     # Ideas
+```
+
+### note show
+
+Show note details.
+
+```bash
+idlergear note show 1
+```
+
+### note delete
+
+Delete a note.
+
+```bash
+idlergear note delete 1
 ```
 
 ### note promote
@@ -128,42 +154,7 @@ Promote a note to another knowledge type.
 
 ```bash
 idlergear note promote 1 --to task
-idlergear note promote 1 --to explore
-```
-
-## Exploration Commands
-
-### explore create
-
-Start a new exploration.
-
-```bash
-idlergear explore create "Should we support Windows?"
-```
-
-### explore list
-
-List all explorations.
-
-```bash
-idlergear explore list
-idlergear explore list --all  # Including closed
-```
-
-### explore show
-
-Show exploration details.
-
-```bash
-idlergear explore show 1
-```
-
-### explore close
-
-Close an exploration.
-
-```bash
-idlergear explore close 1
+idlergear note promote 1 --to reference
 ```
 
 ## Vision Commands
@@ -234,26 +225,40 @@ List all references.
 
 ```bash
 idlergear reference list
+```
+
+### reference search
+
+Search within references.
+
+```bash
 idlergear reference search "quantization"
 ```
 
 ## Run Commands
 
-### run
+### run start
 
 Execute a command and track output.
 
 ```bash
-idlergear run ./train.sh --name training
-idlergear run "pytest tests/" --name tests
+idlergear run start ./train.sh --name training
+idlergear run start "pytest tests/" --name tests
+```
+
+### run list
+
+List all runs.
+
+```bash
+idlergear run list
 ```
 
 ### run status
 
-Check status of running processes.
+Check status of a run.
 
 ```bash
-idlergear run status
 idlergear run status training
 ```
 
@@ -264,6 +269,25 @@ View logs from a run.
 ```bash
 idlergear run logs training
 idlergear run logs training --tail 50
+```
+
+### run stop
+
+Stop a running process.
+
+```bash
+idlergear run stop training
+```
+
+## Search Command
+
+### search
+
+Search across all knowledge types (tasks, notes, references, plans).
+
+```bash
+idlergear search "authentication"
+idlergear search "parser" --type note
 ```
 
 ## Configuration Commands
@@ -302,7 +326,6 @@ Configure backends in `.idlergear/config.toml`:
 task = "github"      # Use GitHub Issues
 note = "local"       # Keep notes local
 vision = "github"    # Sync vision to repo
-explore = "local"    # Local explorations
 plan = "github"      # Use GitHub Projects
 reference = "github" # Use GitHub Wiki
 ```
@@ -310,3 +333,19 @@ reference = "github" # Use GitHub Wiki
 Available backends:
 - `local` - JSON files in `.idlergear/`
 - `github` - GitHub Issues, Projects, Wiki via `gh` CLI
+
+## Deprecated Commands
+
+The following commands are deprecated but still work for backwards compatibility:
+
+### explore create/list/close (deprecated)
+
+Use `note create --tag explore` instead:
+
+```bash
+# OLD (deprecated)
+idlergear explore create "Research topic"
+
+# NEW
+idlergear note create "Research topic" --tag explore
+```

@@ -29,7 +29,7 @@ Available with `idlergear install --full`.
 |---------|-------------|-------|
 | `/ig-decision` | Record an architectural decision | `/ig-decision using JWT for auth` |
 | `/ig-complete` | Mark a task as done | `/ig-complete 42` |
-| `/ig-explore` | Start an investigation | `/ig-explore why tests are slow` |
+| `/ig-explore` | Start an investigation (creates note with explore tag) | `/ig-explore why tests are slow` |
 | `/ig-vision` | Show project vision | Check project direction |
 | `/ig-plan` | Show current plan | Review upcoming work |
 
@@ -67,7 +67,7 @@ Begin your coding session with full project context.
 1. Runs `idlergear context`
 2. Summarizes project vision
 3. Lists open tasks by priority
-4. Shows any active explorations
+4. Shows any notes tagged with 'explore'
 5. Notes the current plan if any
 
 **Usage:**
@@ -85,7 +85,7 @@ Open tasks: 12
 - 5 features
 - 4 improvements
 
-Active exploration: "Investigate memory leak in cache"
+Open exploration: 1 note tagged 'explore'
 
 Current plan: v0.3.0 release
 ```
@@ -199,8 +199,8 @@ Start an exploration for investigation or research.
 
 **What it does:**
 1. Takes exploration topic
-2. Creates exploration record
-3. Notes that exploration is active
+2. Creates a note with the 'explore' tag
+3. Returns the note ID
 
 **Usage:**
 ```
@@ -209,7 +209,7 @@ Start an exploration for investigation or research.
 
 **CLI equivalent:**
 ```bash
-idlergear explore create "why the build is 3x slower than last month"
+idlergear note create "why the build is 3x slower than last month" --tag explore
 ```
 
 ### `/ig-vision`

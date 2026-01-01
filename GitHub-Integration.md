@@ -20,7 +20,6 @@ Set backends in `.idlergear/config.toml`:
 [backends]
 task = "github"      # Issues with "task" label
 note = "github"      # Issues with "note" label
-explore = "github"   # Issues with "explore" label
 vision = "github"    # VISION.md in repository
 plan = "github"      # GitHub Projects v2
 reference = "github" # GitHub Wiki pages
@@ -40,8 +39,7 @@ vision = "github"  # Shared vision
 | Knowledge Type | GitHub Feature |
 |---------------|----------------|
 | Tasks | Issues with "task" label |
-| Notes | Issues with "note" label |
-| Explorations | Issues with "explore" label |
+| Notes | Issues with "note" label (tags become additional labels) |
 | Vision | VISION.md file in repo root |
 | Plans | GitHub Projects v2 |
 | References | GitHub Wiki pages |
@@ -66,6 +64,21 @@ Issue features supported:
 - Assignees
 - Milestones
 - Comments
+
+## Note Integration
+
+Notes become GitHub Issues with the "note" label. Tags (like `explore`, `idea`) become additional labels:
+
+```bash
+# Creates issue with "note" label
+idlergear note create "API quirk discovered"
+
+# Creates issue with "note" and "explore" labels
+idlergear note create "Should we cache this?" --tag explore
+
+# Creates issue with "note" and "idea" labels
+idlergear note create "Possible optimization" --tag idea
+```
 
 ## Vision Integration
 
@@ -129,7 +142,8 @@ IdlerGear uses labels to organize Issues:
 |-------|---------|
 | `task` | Task issues |
 | `note` | Note issues |
-| `explore` | Exploration issues |
+| `explore` | Notes tagged with explore |
+| `idea` | Notes tagged with idea |
 | `priority:high` | High priority |
 | `priority:low` | Low priority |
 
@@ -190,4 +204,5 @@ Labels are created automatically, but you can create them manually:
 gh label create task --color 0E8A16
 gh label create note --color 1D76DB
 gh label create explore --color 5319E7
+gh label create idea --color FBCA04
 ```

@@ -4,7 +4,7 @@ IdlerGear provides an MCP (Model Context Protocol) server for direct integration
 
 ## Overview
 
-The MCP server exposes IdlerGear's functionality as 35 tools that Claude Code can call directly, without going through the CLI.
+The MCP server exposes IdlerGear's functionality as 30+ tools that Claude Code can call directly, without going through the CLI.
 
 ## Installation
 
@@ -44,30 +44,18 @@ This creates `.mcp.json`:
 
 | Tool | Description |
 |------|-------------|
-| `note_create` | Create a quick note |
-| `note_list` | List all notes |
+| `note_create` | Create a note (supports tags: `explore`, `idea`, `bug`) |
+| `note_list` | List notes (optionally filter by tag) |
 | `note_show` | Show note details |
-| `note_promote` | Promote to task/explore |
+| `note_promote` | Promote to task or reference |
 | `note_delete` | Delete a note |
 
-### Exploration Tools (6)
-
-| Tool | Description |
-|------|-------------|
-| `explore_create` | Start exploration |
-| `explore_list` | List explorations |
-| `explore_show` | Show exploration |
-| `explore_update` | Update exploration |
-| `explore_close` | Close exploration |
-| `explore_delete` | Delete exploration |
-
-### Vision Tools (3)
+### Vision Tools (2)
 
 | Tool | Description |
 |------|-------------|
 | `vision_show` | Get project vision |
-| `vision_update` | Update vision |
-| `vision_history` | View vision history |
+| `vision_edit` | Update vision |
 
 ### Plan Tools (6)
 
@@ -90,13 +78,33 @@ This creates `.mcp.json`:
 | `reference_search` | Search references |
 | `reference_delete` | Delete reference |
 
-### Context Tools (3)
+### Run Tools (5)
 
 | Tool | Description |
 |------|-------------|
-| `context_show` | Get full context |
-| `context_summary` | Get brief summary |
+| `run_start` | Start a tracked process |
+| `run_list` | List all runs |
+| `run_status` | Get run status |
+| `run_logs` | Get run logs |
+| `run_stop` | Stop a running process |
+
+### Context & Search Tools (3)
+
+| Tool | Description |
+|------|-------------|
+| `context_show` | Get full project context |
+| `search` | Search across all knowledge types |
 | `config_get` | Get config value |
+
+### Deprecated Tools
+
+The following tools are deprecated but still available for backwards compatibility:
+
+| Tool | Replacement |
+|------|-------------|
+| `explore_create` | Use `note_create` with `tags=["explore"]` |
+| `explore_list` | Use `note_list` with `tag="explore"` |
+| `explore_delete` | Use `note_delete` |
 
 ## Example Usage
 
@@ -111,6 +119,9 @@ Claude: Let me check the project vision before making changes.
 
 Claude: I'll add a note about this workaround.
 [Calls note_create with content="Using retry loop for flaky API"]
+
+Claude: I need to investigate this performance issue.
+[Calls note_create with content="Why is the parser slow?", tags=["explore"]]
 ```
 
 ## Running the Server
