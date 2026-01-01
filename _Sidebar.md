@@ -25,6 +25,9 @@
 - [[IdlerGear vs AGENTS.md]]
 - [[Built-in Tools Comparison]]
 
+### Development
+- [[Testing]]
+
 ### Project
 - [[Roadmap]]
 - [[Issue Priority Matrix]]
