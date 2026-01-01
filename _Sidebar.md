@@ -5,6 +5,7 @@
 
 ### Knowledge Types
 - [[Knowledge Types]]
+- [[Projects]]
 - [[MCP Server]]
 
 ### AI Assistants
