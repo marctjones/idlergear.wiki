@@ -62,6 +62,10 @@ What to do:
 |---|-------|----------|------------|-------|
 | #91 | Slash commands | Medium | Low | Better Claude UX |
 | #103 | Import command | Medium | Medium | Eases adoption |
+| #104 | Export command | Medium | Low | Backup and portability |
+| #105 | Stats command | Medium | Low | Project health metrics |
+| #106 | Archive functionality | Medium | Medium | Archive vs delete |
+| #107 | Template management | Medium | Medium | Post-install customization |
 | #95 | Proactive Claude | Medium | Medium | Depends on #94 learnings |
 | #23 | agents command | Medium | Medium | AGENTS.md management |
 | #24 | mcp-config command | Medium | Medium | MCP orchestration |
@@ -166,6 +170,8 @@ These form a dependency chain: #100 → #98 → #99 → #97
 |---|-------|--------|--------|
 | #101 | Search command | 2-4 hours | High |
 | #102 | Check command | 2-4 hours | Medium |
+| #104 | Export command | 2-4 hours | Medium |
+| #105 | Stats command | 2-4 hours | Medium |
 | #88 | Wiki master branch | 1 hour | Low |
 | #89 | Wiki footer | 30 min | Low |
 | #90 | Wiki sidebar | 30 min | Low |

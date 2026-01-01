@@ -117,12 +117,16 @@ Issue #100 is the parent for pluggable language support:
 | #49, #15 | Project initialization | #49 should absorb #15 |
 | #38, #55 | Secrets storage | Coordinate implementation |
 
-## Missing Features (Not Yet in Issues)
+## Recently Added Issues
 
-1. **Backup/Export** - Export all IdlerGear data
-2. **Template Management** - Customize templates after init
-3. **Statistics/Metrics** - `idlergear stats` for project health
-4. **Archive** - Archive old items instead of delete
+The following features were identified as missing and now have issues:
+
+| Issue | Title | Description |
+|-------|-------|-------------|
+| #104 | Export command | Backup and data portability |
+| #105 | Stats command | Project health metrics |
+| #106 | Archive functionality | Archive items instead of delete |
+| #107 | Template management | Customize templates after install |
 
 ---
 
