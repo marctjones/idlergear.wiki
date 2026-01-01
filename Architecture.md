@@ -89,7 +89,7 @@ See [[Built-in Tools Comparison]] for detailed analysis.
 │                    Core Library                             │
 │  ┌──────────────────────────────────────────────────────┐   │
 │  │                  Knowledge Types                      │   │
-│  │  Task │ Note │ Explore │ Vision │ Plan │ Reference   │   │
+│  │  Task │ Note │ Vision │ Plan │ Reference │ Run       │   │
 │  └──────────────────────────────────────────────────────┘   │
 │                          │                                  │
 │  ┌──────────────────────────────────────────────────────┐   │
@@ -151,14 +151,8 @@ class Task:
 class Note:
     id: str
     content: str
+    tags: List[str]  # 'explore', 'idea', 'bug', etc.
     created_at: datetime
-
-class Exploration:
-    id: str
-    question: str
-    context: str
-    status: Literal["open", "closed"]
-    findings: List[str]
 
 class Vision:
     content: str
@@ -228,8 +222,6 @@ Stores data in `.idlergear/`:
 │   ├── 1.json
 │   └── 2.json
 ├── notes/
-│   └── 1.json
-├── explorations/
 │   └── 1.json
 ├── plans/
 │   └── auth-system.json
