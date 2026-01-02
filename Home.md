@@ -4,12 +4,18 @@
 
 ## Quick Navigation
 
-### Core Documentation
-- [[Getting Started]]
-- [[Knowledge Types]]
-- [[Commands Reference]]
-- [[MCP Server]]
-- [[Architecture]]
+### Getting Started
+- [[Getting Started]] - Installation and quick start
+- [[Tutorial]] - **Step-by-step guide** building a real project
+- [[Knowledge Types]] - The 6 types of knowledge IdlerGear manages
+
+### Reference
+- [[Commands Reference]] - Full CLI command documentation
+- [[MCP Server]] - MCP tools for AI integration
+- [[GitHub Integration]] - Team collaboration with GitHub
+
+### Architecture & Design
+- [[Architecture]] - System design and internals
 - [[IdlerGear vs AGENTS.md]] - Why structured API beats file conventions
 - [[Roadmap]] - Planned features and design gap analysis
 - [[Issue Priority Matrix]] - Ranked issues by priority, dependency, difficulty

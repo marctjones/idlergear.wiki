@@ -1,24 +1,24 @@
 ### Getting Started
 - [[Home]]
 - [[Getting Started]]
-- [[Commands Reference]]
-
-### Knowledge Types
+- [[Tutorial]] ⭐
 - [[Knowledge Types]]
-- [[Projects]]
+
+### Reference
+- [[Commands Reference]]
 - [[MCP Server]]
+- [[Slash Commands]]
+
+### Backends
+- [[GitHub Integration]]
 
 ### AI Assistants
 - [[AI Assistant Comparison]]
 - [[Claude Code Integration]]
-- [[Slash Commands]]
 - [[Gemini CLI Integration]]
 - [[Copilot CLI Integration]]
 - [[Aider Integration]]
 - [[Goose Integration]]
-
-### Backends
-- [[GitHub Integration]]
 
 ### Architecture
 - [[Architecture]]
@@ -27,6 +27,7 @@
 
 ### Development
 - [[Testing]]
+- [[Projects]]
 
 ### Project
 - [[Roadmap]]
