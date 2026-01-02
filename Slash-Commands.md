@@ -10,9 +10,19 @@ IdlerGear provides slash commands for user-initiated workflows. These are differ
 
 ## Command Reference
 
-### Core Commands
+### Built-in Command
 
-These commands are installed by default with `idlergear install`.
+This command is created automatically by `idlergear new`:
+
+| Command | Description | Usage |
+|---------|-------------|-------|
+| `/context` | Get project context and ask what to work on | Type at session start |
+
+The `/context` command runs `idlergear context` and summarizes the project vision, open tasks, and recent notes. It's the recommended way to start any Claude Code session.
+
+### Core Commands (Planned)
+
+These commands will be installed with `idlergear install`.
 
 | Command | Description | Usage |
 |---------|-------------|-------|
