@@ -65,15 +65,32 @@ pip install -e .
 
 ## Quick Start
 
+### New Project
+
+```bash
+idlergear new my-project --template python --vision "Build a data processing tool"
+cd my-project
+# Open in Claude Code, type /context to start
+```
+
+### Existing Project
+
 ```bash
 cd my-project
 idlergear init
-idlergear install  # Adds CLAUDE.md, AGENTS.md, .mcp.json
+idlergear install  # Adds CLAUDE.md, AGENTS.md, .mcp.json, .claude/commands/
+```
 
-# Start using it
-idlergear vision show
-idlergear task create "Implement feature X"
-idlergear context  # Full project context for AI
+### Daily Usage
+
+```bash
+# In Claude Code: type /context to start any session
+
+# CLI commands
+idlergear context              # Full project context
+idlergear task create "..."    # Create tasks
+idlergear note create "..."    # Capture discoveries
+idlergear search "query"       # Search all knowledge
 ```
 
 ## Links
