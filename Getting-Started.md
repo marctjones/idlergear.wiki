@@ -4,10 +4,47 @@ This guide covers two scenarios: starting a **new project** or adding IdlerGear 
 
 ## Installation
 
+### Quick Install (pipx - Recommended)
+
+```bash
+pipx install git+https://github.com/marctjones/idlergear.git
+```
+
+This installs `idlergear` and `idlergear-mcp` globally, isolated from your other Python packages.
+
+### Quick Install (pip)
+
+```bash
+# User install (no sudo needed)
+pip install --user git+https://github.com/marctjones/idlergear.git
+
+# Or system-wide
+pip install git+https://github.com/marctjones/idlergear.git
+```
+
+### Install Specific Version
+
+```bash
+pipx install git+https://github.com/marctjones/idlergear.git@v0.3.0
+# or
+pip install git+https://github.com/marctjones/idlergear.git@v0.3.0
+```
+
+### Development Install
+
+For contributing or modifying IdlerGear:
+
 ```bash
 git clone https://github.com/marctjones/idlergear.git
 cd idlergear
-pip install -e .
+pip install -e ".[dev]"
+```
+
+### Verify Installation
+
+```bash
+idlergear --version
+# Should output: idlergear 0.3.0
 ```
 
 ---

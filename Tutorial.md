@@ -10,29 +10,38 @@ This tutorial walks through using IdlerGear to manage a real project from start 
 
 ## Part 1: Installation
 
-### Install IdlerGear
+### Quick Install (pipx - Recommended)
 
 ```bash
-# Clone the repository
-git clone https://github.com/marctjones/idlergear.git
-cd idlergear
+# Install pipx if needed
+pip install --user pipx
+pipx ensurepath
 
-# Create virtual environment and install
-python3 -m venv venv
-source venv/bin/activate  # or venv\Scripts\activate on Windows
-pip install -e .
+# Install IdlerGear
+pipx install git+https://github.com/marctjones/idlergear.git
 
-# Verify installation
+# Verify
 idlergear --version
 ```
 
-### Add to PATH (optional)
-
-For easier access, add IdlerGear to your shell:
+### Alternative: pip Install
 
 ```bash
-# Add to ~/.bashrc or ~/.zshrc
-export PATH="$PATH:/path/to/idlergear/venv/bin"
+# User install
+pip install --user git+https://github.com/marctjones/idlergear.git
+
+# Verify
+idlergear --version
+```
+
+### Development Install
+
+For modifying IdlerGear:
+
+```bash
+git clone https://github.com/marctjones/idlergear.git
+cd idlergear
+pip install -e ".[dev]"
 ```
 
 ---
