@@ -8,16 +8,21 @@ This page ranks all open issues by **Priority**, **Dependency** (how many issues
 
 | Rank | Issue | Title | Priority | Deps | Difficulty | Centrality | **Score** |
 |------|-------|-------|----------|------|------------|------------|-----------|
-| 1 | #94 | AI Assistant Adoption | 5 | 4 | 3 | 5 | **17** |
-| 2 | #79 | Sync commands for GitHub | 5 | 4 | 4 | 4 | **17** |
-| 3 | #55 | Filesystem schema | 5 | 5 | 3 | 4 | **17** |
-| 4 | #18 | Local issue tracker | 5 | 4 | 4 | 4 | **17** |
-| 5 | #66 | Unified daemon architecture | 4 | 4 | 4 | 4 | **16** |
-| 6 | #101 | Cross-type search | 4 | 2 | 2 | 5 | **13** |
-| 7 | #102 | Health check command | 4 | 1 | 2 | 4 | **11** |
-| 8 | #95 | Proactive Claude behavior | 4 | 2 | 3 | 5 | **14** |
-| 9 | #91 | Slash commands for Claude | 4 | 2 | 2 | 4 | **12** |
-| 10 | #100 | Pluggable language support | 3 | 4 | 3 | 3 | **13** |
+| 1 | #114 | Session persistence | 5 | 3 | 3 | 5 | **16** |
+| 2 | #94 | AI Assistant Adoption | 5 | 4 | 3 | 5 | **17** |
+| 3 | #79 | Sync commands for GitHub | 5 | 4 | 4 | 4 | **17** |
+| 4 | #55 | Filesystem schema | 5 | 5 | 3 | 4 | **17** |
+| 5 | #18 | Local issue tracker | 5 | 4 | 4 | 4 | **17** |
+| 6 | #113 | Project status dashboard | 5 | 1 | 2 | 5 | **13** |
+| 7 | #66 | Unified daemon architecture | 4 | 4 | 4 | 4 | **16** |
+| 8 | #112 | Change monitoring (watch) | 4 | 2 | 4 | 4 | **14** |
+| 9 | #116 | Wiki sync | 4 | 2 | 3 | 4 | **13** |
+| 10 | #101 | Cross-type search | 4 | 2 | 2 | 5 | **13** |
+| 11 | #102 | Health check command | 4 | 1 | 2 | 4 | **11** |
+| 12 | #95 | Proactive Claude behavior | 4 | 2 | 3 | 5 | **14** |
+| 13 | #91 | Slash commands for Claude | 4 | 2 | 2 | 4 | **12** |
+| 14 | #115 | Release automation | 3 | 1 | 3 | 3 | **10** |
+| 15 | #100 | Pluggable language support | 3 | 4 | 3 | 3 | **13** |
 
 ---
 
@@ -27,12 +32,33 @@ These issues are either dependencies for many others or core to the mission.
 
 | # | Title | Why First |
 |---|-------|-----------|
+| **#114** | Session persistence | **SESSION CONTINUITY** - Addresses #1 pain point (141x "continue where left off") |
+| **#113** | Project status dashboard | **QUICK WIN** - Addresses #2 pain point (238x "what's the status") |
 | **#94** | AI Assistant Adoption | **THE CORE PROBLEM** - Getting AI to use IdlerGear is the entire point |
 | **#55** | Filesystem schema | Foundation for all storage - other issues assume this exists |
 | **#18** | Local issue tracker | Prerequisite for offline work and sync |
 | **#79** | Sync commands | Completes the GitHub integration story |
 
-### #94 - AI Adoption (Start Here)
+### #114 - Session Persistence (Start Here)
+
+**Centrality: 5/5** - Directly addresses the most frequent user pain point: session continuity.
+
+What to do:
+1. `idlergear session save` - Capture current state
+2. `idlergear session restore` - Load previous state into context
+3. Auto-save on significant events
+4. List/manage sessions
+
+### #113 - Status Dashboard (Quick Win)
+
+**Centrality: 5/5** - One-command project health snapshot.
+
+What to do:
+1. `idlergear status` - Single command showing tasks, notes, git status, runs
+2. Human-readable output with color coding
+3. Machine-readable JSON option
+
+### #94 - AI Adoption
 
 **Centrality: 5/5** - This IS the mission. IdlerGear only succeeds if AI actually uses it.
 
@@ -48,7 +74,9 @@ What to do:
 
 | # | Title | Priority | Difficulty | Notes |
 |---|-------|----------|------------|-------|
-| #66 | Daemon architecture | High | High | Enables multi-agent coordination |
+| #112 | Watch command | High | High | Change monitoring with commit/doc prompts |
+| #116 | Wiki sync | High | Medium | Syncs references to GitHub wiki (176x release requests) |
+| #66 | Daemon architecture | High | High | Enables multi-agent coordination, watch continuous mode |
 | #75 | Multi-instance coordination | High | High | Depends on #66 |
 | #101 | Search command | High | Low | Quick win, high value |
 | #102 | Check command | High | Low | Quick win, helps debugging |
@@ -103,6 +131,7 @@ These form a dependency chain: #100 → #98 → #99 → #97
 
 | # | Title | Why Defer |
 |---|-------|-----------|
+| #115 | Release automation | Nice to have, not core (tagged "later") |
 | #86 | OpenTelemetry | Nice to have, not core |
 | #80 | Event bus | Needs daemon first (#66) |
 | #71 | Periodic reminders | Needs hooks infrastructure |
@@ -117,22 +146,34 @@ These form a dependency chain: #100 → #98 → #99 → #97
 ## Dependency Graph
 
 ```
+#114 (Session) ← START HERE (addresses #1 pain point)
+ └── standalone, no dependencies
+
+#113 (Status) ← QUICK WIN
+ └── standalone, no dependencies
+
 #55 (Filesystem Schema)
  └── #18 (Local Tracker)
       └── #79 (Sync Commands)
            ├── #87 (Wiki Init)
-           └── #88 (Wiki Branch)
+           ├── #88 (Wiki Branch)
+           └── #116 (Wiki Sync)
 
 #66 (Daemon)
  ├── #75 (Multi-Instance)
- └── #80 (Event Bus)
+ ├── #80 (Event Bus)
+ └── #112 (Watch - continuous mode)
+
+#112 (Watch)
+ └── standalone for one-shot mode
+ └── depends on #66 for continuous mode
 
 #100 (Pluggable Languages)
  ├── #98 (Dev Env Setup)
  │    └── #99 (MCP Env Tool)
  └── #97 (Test Management)
 
-#94 (AI Adoption) ← START HERE
+#94 (AI Adoption)
  └── #95 (Proactive Claude)
 ```
 
@@ -140,27 +181,35 @@ These form a dependency chain: #100 → #98 → #99 → #97
 
 ## Recommended Execution Order
 
-### Phase 1: Validate Core Value (1-2 weeks)
-1. **#94** - AI Adoption research and testing
-2. **#101** - Search command (quick win)
-3. **#102** - Check command (quick win)
+### Phase 1: Session & Status (Quick Wins)
+1. **#113** - Status command (2-4 hours, high impact)
+2. **#114** - Session persistence (addresses #1 pain point)
+3. **#101** - Search command (quick win)
+4. **#102** - Check command (quick win)
 
-### Phase 2: Foundation (2-3 weeks)
-4. **#55** - Filesystem schema
-5. **#18** - Local issue tracker
-6. **#79** - Sync commands
+### Phase 2: AI Adoption & Foundation
+5. **#94** - AI Adoption research and testing
+6. **#55** - Filesystem schema
+7. **#18** - Local issue tracker
+8. **#79** - Sync commands
 
-### Phase 3: Multi-Agent (2 weeks)
-7. **#66** - Daemon architecture
-8. **#75** - Multi-instance coordination
+### Phase 3: Monitoring & Sync
+9. **#112** - Watch command (one-shot mode first)
+10. **#116** - Wiki sync
+11. **#66** - Daemon architecture
+12. **#75** - Multi-instance coordination
+13. **#112** - Watch continuous mode (after daemon)
 
 ### Phase 4: UX (ongoing)
-9. **#91** - Slash commands
-10. **#95** - Proactive Claude
-11. **#103** - Import command
+14. **#91** - Slash commands
+15. **#95** - Proactive Claude
+16. **#103** - Import command
 
 ### Phase 5: Language Support (if needed)
-12. **#100** → **#98** → **#99** → **#97**
+17. **#100** → **#98** → **#99** → **#97**
+
+### Phase 6: Defer
+18. **#115** - Release automation (when needed)
 
 ---
 
@@ -168,6 +217,7 @@ These form a dependency chain: #100 → #98 → #99 → #97
 
 | # | Title | Effort | Impact |
 |---|-------|--------|--------|
+| #113 | Status command | 2-4 hours | **Very High** |
 | #101 | Search command | 2-4 hours | High |
 | #102 | Check command | 2-4 hours | Medium |
 | #104 | Export command | 2-4 hours | Medium |
