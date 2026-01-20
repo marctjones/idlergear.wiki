@@ -29,14 +29,16 @@
 
 AI coding assistants are stateless. Every session starts fresh. IdlerGear provides a **command-based API** that manages knowledge across sessions, machines, and teams.
 
-### Key Features (v0.2.0)
+### Key Features (v0.5.4)
 
 | Feature | Description |
 |---------|-------------|
-| **6 Knowledge Types** | Tasks, Notes, Explorations, Vision, Plans, References |
-| **2 Backends** | Local (JSON files) and GitHub (Issues/Projects/Wiki) |
-| **MCP Server** | 35 tools for Claude Code integration |
-| **CLI** | Full command-line interface |
+| **11 Knowledge Types** | Tasks, Notes, Vision, Plans, References, Session State, Runs, Secrets, Projects, Data Files, File Registry |
+| **136 MCP Tools** | 17 categories including Knowledge Graph, File Registry, Project Boards, Git, Filesystem, Process Management |
+| **Python-Native** | 100% Python, zero Node.js dependencies |
+| **Multi-Backend** | Local (JSON files) and GitHub (Issues/Projects/Wiki) |
+| **Token Efficiency** | 95-98% token savings with Knowledge Graph |
+| **File Tracking** | File Registry prevents using deprecated code |
 
 ### Why Not Just AGENTS.md?
 
@@ -55,6 +57,13 @@ The difference:
 ## Installation
 
 ```bash
+# Recommended: pipx for isolated environment
+pipx install idlergear
+
+# Or use pip
+pip install idlergear
+
+# Or install from source
 git clone https://github.com/marctjones/idlergear.git
 cd idlergear
 pip install -e .
@@ -70,11 +79,41 @@ idlergear install  # Adds CLAUDE.md, AGENTS.md, .mcp.json
 # Start using it
 idlergear vision show
 idlergear task create "Implement feature X"
-idlergear context  # Full project context for AI
+idlergear context --mode minimal  # Project context for AI (97% token savings!)
+
+# Session management
+idlergear session-start  # Load context + previous state
 ```
+
+## Recent Updates (v0.5.4)
+
+### File Registry System
+Track file status (current/deprecated/archived/problematic) to prevent AI from using outdated code:
+
+```python
+# Mark old version as deprecated
+idlergear_file_deprecate(path="api.py", successor="api_v2.py")
+
+# Check before using a file
+status = idlergear_file_status(path="api.py")
+```
+
+### Data File Version Detection
+Automatically detect when code references old data files (CSV, JSON, etc.):
+
+```bash
+idlergear watch versions
+```
+
+### Knowledge Graph
+95-98% token savings for context retrieval:
+- Traditional: 15,000 tokens (grep + file reads)
+- Graph: 200 tokens (structured query)
 
 ## Links
 
 - [GitHub Repository](https://github.com/marctjones/idlergear)
-- [Releases](https://github.com/marctjones/idlergear/releases)
+- [Latest Release (v0.5.4)](https://github.com/marctjones/idlergear/releases/tag/v0.5.4)
+- [Roadmap](https://github.com/marctjones/idlergear/blob/main/ROADMAP.md)
 - [Issues](https://github.com/marctjones/idlergear/issues)
+- [Project Board](https://github.com/users/marctjones/projects/18)
