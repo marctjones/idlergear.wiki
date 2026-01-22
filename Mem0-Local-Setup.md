@@ -4,9 +4,11 @@
 
 Mem0 is open source and can run locally without any API key or cloud dependency.
 
-### Option 1: Local Deployment (Recommended) ✅
+**⚠️ RESOURCE WARNING:** Mem0 local deployment may be resource-intensive (requires LLM + vector database). Actual CPU/memory requirements are not well documented. Consider using **cloud deployment** or **Knowledge Graph** instead for token savings on resource-constrained machines.
 
-**No API key needed!**
+### Option 1: Local Deployment ⚠️
+
+**No API key needed! (But may be heavy on resources)**
 
 ```bash
 # 1. Install Mem0
@@ -25,9 +27,9 @@ host = "http://localhost:8000"  # Your local Mem0 server
 TOML
 ```
 
-**That's it!** No cloud, no API key, runs 100% locally.
+**That's it!** No cloud, no API key, runs 100% locally. (Monitor resource usage to ensure it's practical for your machine)
 
-### Option 2: Cloud API (Alternative)
+### Option 2: Cloud API (Recommended) ✅
 
 ```bash
 # Only if you want to use Mem0's cloud service
@@ -100,22 +102,46 @@ idlergear plugin status mem0
 ✅ **Fast:** No network latency
 ✅ **Open source:** Full control over the code
 
+⚠️ **Drawbacks:** Resource usage (CPU, memory) not well documented, may be too heavy for laptops
+
 ## Summary
 
-**Local Deployment (Default Choice):**
-```toml
-[plugins.mem0]
-enabled = true
-host = "http://localhost:8000"
-# No API key needed ✅
-```
-
-**Cloud Deployment (Optional):**
+**Cloud Deployment (Recommended):**
 ```toml
 [plugins.mem0]
 enabled = true
 api_key = "m0-xxx"  # From app.mem0.ai
-# Uses cloud API
+# Uses cloud API - offloads resource usage
+```
+
+**Local Deployment (Advanced):**
+```toml
+[plugins.mem0]
+enabled = true
+host = "http://localhost:8000"
+# No API key needed, but monitor resource usage ⚠️
 ```
 
 The plugin automatically detects which mode based on your config!
+
+## Local Alternative: Knowledge Graph
+
+If you want token savings without running extra services, use **IdlerGear's Knowledge Graph** instead:
+
+- **95-98% token savings** (similar to Mem0)
+- **Embedded database** (Kuzu) - no separate server needed
+- **~50-100MB** for large projects
+- **Instant queries** (<40ms)
+
+Enable with:
+```python
+# Populate once
+idlergear_graph_populate_git(max_commits=100)
+idlergear_graph_populate_code(directory="src")
+
+# Query efficiently
+idlergear_graph_query_task(task_id=278)  # 200 tokens vs 10,000
+idlergear_graph_query_file(file_path="src/main.py")  # 150 tokens vs 3,000
+```
+
+See [[Knowledge Graph]] for full documentation.
