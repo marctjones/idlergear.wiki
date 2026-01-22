@@ -15,7 +15,9 @@
 
 ### Features (NEW in v0.6.0)
 - **[[File Registry]]** - Track file status, prevent AI from using deprecated files ⭐ NEW
+- **[[Features Status]]** - What works automatically vs requires setup ⭐ NEW
 - [[Knowledge Graph]] - 95-98% token savings for context retrieval
+- [[Mem0 Local Setup]] - Run Mem0 locally without cloud API
 - [[GitHub Integration]] - GitHub Issues/Projects backend
 
 ### AI Assistant Integrations
