@@ -2,7 +2,7 @@
 
 **IdlerGear is a knowledge management API that synchronizes AI context management with human project management.**
 
-> **Latest Release: v0.6.0** - File Registry with MCP file access interception and file annotations (93% token savings)
+> **Latest Release: v0.8.0** - Session Management Advanced with branching, knowledge harvesting, and container support
 
 ## Quick Navigation
 
@@ -13,9 +13,12 @@
 - [[MCP Server]]
 - [[Architecture]]
 
-### Features (NEW in v0.6.0)
-- **[[File Registry]]** - Track file status, prevent AI from using deprecated files ⭐ NEW
-- **[[Features Status]]** - What works automatically vs requires setup ⭐ NEW
+### Features (NEW in v0.8.0)
+- **[[Session Branching]]** - Git-like branching for experimental work ⭐ NEW
+- **[[Knowledge Harvesting]]** - Extract insights from completed sessions ⭐ NEW
+- **[[Container Support]]** - Isolated execution with Podman/Docker ⭐ NEW
+- **[[File Registry]]** - Track file status, prevent AI from using deprecated files
+- **[[Features Status]]** - What works automatically vs requires setup
 - [[Knowledge Graph]] - 95-98% token savings for context retrieval
 - [[Mem0 Local Setup]] - Run Mem0 locally without cloud API
 - [[GitHub Integration]] - GitHub Issues/Projects backend
@@ -35,15 +38,18 @@
 
 AI coding assistants are stateless. Every session starts fresh. IdlerGear provides a **command-based API** that manages knowledge across sessions, machines, and teams.
 
-### Key Features (v0.6.0)
+### Key Features (v0.8.0)
 
 | Feature | Description |
 |---------|-------------|
-| **File Registry** ⭐ | Track file status (current/deprecated/archived/problematic) - **NEW in v0.6.0** |
-| **MCP File Protection** ⭐ | Automatic interception blocks AI from reading deprecated files - **NEW in v0.6.0** |
-| **File Annotations** ⭐ | 93% token savings on file discovery - **NEW in v0.6.0** |
+| **Session Branching** ⭐ | Git-like branching for experimental work - **NEW in v0.8.0** |
+| **Knowledge Harvesting** ⭐ | Extract insights and patterns from completed sessions - **NEW in v0.8.0** |
+| **Container Support** ⭐ | Run processes in isolated Podman/Docker containers - **NEW in v0.8.0** |
+| **File Registry** | Track file status (current/deprecated/archived/problematic) |
+| **MCP File Protection** | Automatic interception blocks AI from reading deprecated files |
+| **File Annotations** | 93% token savings on file discovery |
 | **11 Knowledge Types** | Tasks, Notes, Vision, Plans, References, Session State, Runs, Secrets, Projects, Data Files, File Registry |
-| **136 MCP Tools** | 17 categories including Knowledge Graph, File Registry, Project Boards, Git, Filesystem, Process Management |
+| **146 MCP Tools** | 18 categories including Session Management, Knowledge Graph, File Registry, Project Boards, Container Management |
 | **Python-Native** | 100% Python, zero Node.js dependencies |
 | **Multi-Backend** | Local (JSON files) and GitHub (Issues/Projects/Wiki) |
 | **Token Efficiency** | 95-98% token savings with Knowledge Graph |
@@ -94,85 +100,101 @@ idlergear context --mode minimal  # Project context for AI (97% token savings!)
 idlergear session-start  # Load context + previous state
 ```
 
-## What's New in v0.6.0 🎉
+## What's New in v0.8.0 🎉
 
-### File Registry with MCP Protection
+### Session Branching
 
-Track which files are current, deprecated, archived, or problematic:
+Try different approaches without losing your main work:
 
 ```bash
-# Deprecate old version
-idlergear file deprecate old_api.py \
-  --successor new_api.py \
-  --reason "Refactored to async/await"
+# Create experimental branch
+idlergear session branch experiment-oauth --purpose "Try OAuth2"
 
-# AI assistants automatically blocked from reading old_api.py
-# Error: ⚠️ old_api.py is deprecated. Use new_api.py instead.
+# Work on experiment
+# ...
+
+# Merge if successful
+idlergear session merge experiment-oauth main
+
+# Or abandon if failed
+idlergear session abandon experiment-oauth --reason "Too complex"
+```
+
+**Use cases:**
+- ✅ Try multiple implementation approaches
+- ✅ Risky refactoring without losing stable code
+- ✅ Learning experiments with documentation
+- ✅ Compare solutions before committing
+
+[**Learn more: Session Branching →**](Session-Branching)
+
+### Knowledge Harvesting
+
+Extract insights from completed sessions:
+
+```bash
+# Harvest single session
+idlergear session harvest s042
+
+# Identify patterns over time
+idlergear session harvest --days 30 --patterns
+
+# Save insights as notes
+idlergear session harvest s042 --save-note
+```
+
+**What gets harvested:**
+- ✅ Tasks completed
+- ✅ Focus areas (directories with most activity)
+- ✅ Tool usage patterns
+- ✅ Success/failure indicators
+- ✅ Session duration and efficiency
+
+[**Learn more: Knowledge Harvesting →**](Knowledge-Harvesting)
+
+### Container Support
+
+Run processes in isolated containers:
+
+```bash
+# Run tests in clean environment
+idlergear run start "pytest" \
+  --container \
+  --image python:3.11 \
+  --memory 1G
+
+# Multi-version testing
+idlergear run start "pytest" --container --image python:3.12
 ```
 
 **Benefits:**
-- ✅ Prevent AI from using outdated code
-- ✅ Automatic MCP file access interception
-- ✅ Access logging for audit trails
-- ✅ Multi-agent coordination via daemon broadcasts
+- ✅ Reproducible environments
+- ✅ Resource limits (memory, CPU)
+- ✅ Environment isolation
+- ✅ Podman (rootless) or Docker support
 
-[**Learn more: File Registry →**](File-Registry)
+[**Learn more: Container Support →**](Container-Support)
 
-### File Annotations (93% Token Savings)
+## Previous Releases
 
-Annotate files once, search efficiently forever:
+### v0.7.0 - GitHub Integration ✅
+- GitHub Projects v2 sync with custom fields
+- Bidirectional updates (GitHub ↔ IdlerGear)
+- Automatic task movement between columns
 
-```python
-# Annotate file (once)
-idlergear_file_annotate(
-    path="src/api/auth.py",
-    description="REST API authentication endpoints",
-    tags=["api", "auth", "jwt"],
-    components=["login", "logout"]
-)
+### v0.6.0 - File Registry Complete ✅
+- File status tracking (current/deprecated/archived)
+- Automatic MCP file access interception
+- File annotations (93% token savings)
 
-# Search by annotations (200 tokens)
-result = idlergear_file_search(query="authentication")
-
-# vs grep + read 10 files (15,000 tokens)
-```
-
-**Token savings: 93%** (200 tokens vs 15,000)
-
-[**Learn more: File Registry →**](File-Registry)
-
-### Multi-Agent Coordination
-
-File registry changes broadcast to all AI agents in real-time:
-
-```bash
-# Terminal 1: Start daemon
-idlergear daemon start
-
-# Terminal 2: Deprecate file
-idlergear file deprecate old.py --successor new.py
-
-# All connected agents receive notification within 1 second
-```
-
-## Recent Updates (v0.5.x)
-
-### Knowledge Graph (v0.5.11)
-95-98% token savings for context retrieval:
-- Traditional: 15,000 tokens (grep + file reads)
-- Graph: 200 tokens (structured query)
-
-### Data File Version Detection (v0.5.4)
-Automatically detect when code references old data files (CSV, JSON, etc.):
-
-```bash
-idlergear watch versions
-```
+### v0.5.11 - Knowledge Graph ✅
+- 95-98% token savings for context retrieval
+- Traditional: 15,000 tokens → Graph: 200 tokens
 
 ## Links
 
 - [GitHub Repository](https://github.com/marctjones/idlergear)
-- [Latest Release (v0.6.0)](https://github.com/marctjones/idlergear/releases/tag/v0.6.0)
+- [Latest Release (v0.8.0)](https://github.com/marctjones/idlergear/releases)
 - [CHANGELOG](https://github.com/marctjones/idlergear/blob/main/CHANGELOG.md)
 - [Roadmap](https://github.com/marctjones/idlergear/blob/main/ROADMAP.md)
 - [Issues](https://github.com/marctjones/idlergear/issues)
